@@ -24,7 +24,6 @@
   "clj-core ports the daily-use surface of clojure.core to OCaml: persistent vectors (backed by rrbvec), sorted maps and sets, lists, lazy sequences, queues, atoms, delays, keywords, and function combinators. Names follow the lg munging convention: ? -> _, ! -> _bang, - -> _.")
  (depends
   (ocaml (= 5.5.2))
-  (dune (= 3.24.2))
   rrbvec
   (melange (= 7.0.1-55))
   (alcotest :with-test)))
