@@ -36,7 +36,9 @@ jobs:
             ${{ runner.os }}-ocaml-${{ matrix.ocaml-compiler }}-opam-
 
       - name: Install OCaml dependencies
-        run: opam install . --deps-only --with-test -y
+        run: |
+          opam pin add --no-action --yes dune 3.24.2
+          opam install . --deps-only --with-test -y
 
       - name: Save opam switch cache
         if: steps.opam-cache.outputs.cache-hit != 'true'
