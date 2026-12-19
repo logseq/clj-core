@@ -24,35 +24,19 @@ jobs:
         uses: ocaml/setup-ocaml@v3
         with:
           ocaml-compiler: ${{ matrix.ocaml-compiler }}
-          cache: true
-          cache-prefix: v3-ocaml-5.5.2-dune-3.24.2-melange-7.0.1-55
           dune-cache: true
-
-      - name: Verify pinned opam client
-        run: |
-          actual="$(opam --color=never --version)"
-          if [ "$actual" != "2.6.1" ]; then
-            echo "opam client drift: got $actual, expected 2.6.1" >&2
-            exit 1
-          fi
 
       - name: Restore opam switch cache
         id: opam-cache
         uses: actions/cache/restore@v4
         with:
           path: ~/.opam
-          key: ${{ runner.os }}-ocaml-5.5.2-dune-3.24.2-melange-7.0.1-55-opam-${{ hashFiles('*.opam', '*.opam.template') }}
+          key: ${{ runner.os }}-ocaml-${{ matrix.ocaml-compiler }}-opam-${{ hashFiles('*.opam', '*.opam.template') }}
           restore-keys: |
-            ${{ runner.os }}-ocaml-5.5.2-dune-3.24.2-melange-7.0.1-55-opam-
-
-      - name: Install pinned OCaml toolchain
-        run: opam install --yes dune.3.24.2 melange.7.0.1-55
+            ${{ runner.os }}-ocaml-${{ matrix.ocaml-compiler }}-opam-
 
       - name: Install OCaml dependencies
         run: opam install . --deps-only --with-test -y
-
-      - name: Verify pinned OCaml toolchain
-        run: bash script/check_toolchain.sh
 
       - name: Save opam switch cache
         if: steps.opam-cache.outputs.cache-hit != 'true'

@@ -10,10 +10,10 @@ homepage: "https://github.com/logseq/clj-core"
 doc: "https://github.com/logseq/clj-core"
 bug-reports: "https://github.com/logseq/clj-core/issues"
 depends: [
-  "ocaml" {>= "5.1"}
-  "dune" {>= "3.23"}
+  "ocaml" {= "5.5.2"}
+  "dune" {>= "3.23" & = "3.24.2"}
   "rrbvec"
-  "melange"
+  "melange" {= "7.0.1-55"}
   "alcotest" {with-test}
   "odoc" {with-doc}
 ]
